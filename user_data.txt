@@ -1,0 +1,84 @@
+Username: vaishnavi
+Email: abc@gmail.com
+Mobile: 9921462000
+Password: 74f5b68b814f869cc954ab8218abc3fde0dc74ab8b2527268cb610abb1afe36f
+Pincode: 431606
+Address: vishnupuri nanded
+----------------------------------------
+Username: jas
+Email: jas@gmail.com
+Mobile: 8976543
+Password: 2016478d9492c6ea60a144f25e5df8d21b89c6ad1707846d716ee59343770997
+Pincode: 431602
+Address: nanded
+----------------------------------------
+Username: sanika
+Email: sanika@gmail.com
+Mobile: 8893628732
+Password: 655ff70dc0e14fb888dae6f6efb2a7c84810b08b9a7bca73f0b9efa053139600
+Pincode: 431602
+Address: kabra nagar nanded
+----------------------------------------
+Username: vishnu kathare
+Email: anand12@gmail.com
+Mobile: 9422871862
+Password: 9aed6a12de0aabbf3ea851100129753a09a41772b07a17d1783c29d90540b6e2
+Pincode: 431602
+Address: iti nanded
+----------------------------------------
+Username: komal
+Email: komal@gmail.com
+Mobile: 753749043
+Password: 983487d9c4b7451b0e7d282114470d3a0ad50dc5e554971a4d1cda04acde670b
+Pincode: 431606
+Address: vishnupuri
+----------------------------------------
+Username: vaishu
+Email: msvkk@gmail.com
+Mobile: 9921462000
+Password: 88d4266fd4e6338d13b845fcf289579d209c897823b9217da3e161936f031589
+Pincode: 431602
+Address: nanded
+----------------------------------------
+Username: priti
+Email: priti@gmail.com
+Mobile: 986353526
+Password: 88d4266fd4e6338d13b845fcf289579d209c897823b9217da3e161936f031589
+Pincode: 431606
+Address: vishnupuri
+----------------------------------------
+Username: vaishnavi
+Email: vaishnavi@gmail.com
+Mobile: 9921462000
+Password: 88d4266fd4e6338d13b845fcf289579d209c897823b9217da3e161936f031589
+Pincode: 431602
+Address: vishnupuri
+----------------------------------------
+Username: vaishnavi kathare
+Email: msvkk2005@gmail.com
+Mobile: 9921462000
+Password: 88d4266fd4e6338d13b845fcf289579d209c897823b9217da3e161936f031589
+Pincode: 431602
+Address: nanded
+----------------------------------------
+Username: vaishnavi 
+Email: abc@gmail.com
+Mobile: 992135664
+Password: 88d4266fd4e6338d13b845fcf289579d209c897823b9217da3e161936f031589
+Pincode: 431602
+Address: nanded
+----------------------------------------
+Username: vaishnavi
+Email: msvkk@gmail.com
+Mobile: 123456789
+Password: 88d4266fd4e6338d13b845fcf289579d209c897823b9217da3e161936f031589
+Pincode: 431602
+Address: 
+----------------------------------------
+Username: shrija
+Email: shrija@gmail.com
+Mobile: 123456789
+Password: af06b7d2fa22e23b52888d0e5ffa1809142b68cc99b2a6d09e2b3a36007fc67b
+Pincode: 431602
+Address: vazirabad
+----------------------------------------

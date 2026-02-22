@@ -1,0 +1,455 @@
+import tkinter as tk
+from tkinter import messagebox
+from PIL import Image, ImageTk
+
+# Helper function to navigate
+def navigate_to(section):
+    print(f"Navigating to {section}")
+
+import tkinter as tk
+import hashlib
+
+def save_to_file(username, email, mobile, password, pincode, address):
+    # Hash the password
+    hashed_password = hashlib.sha256(password.encode()).hexdigest()
+    
+    # Save the information to a text file
+    with open("user_data.txt", "a") as file:
+        file.write(
+            f"Username: {username}\n"
+            f"Email: {email}\n"
+            f"Mobile: {mobile}\n"
+            f"Password: {hashed_password}\n"
+            f"Pincode: {pincode}\n"
+            f"Address: {address}\n"
+            f"{'-'*40}\n"
+        )
+
+def open_login():
+    # Create a Login window
+    login_window = tk.Toplevel(root)
+    login_window.title("Login")
+    login_window.geometry("400x300")
+
+    tk.Label(login_window, text="Login", font=("Arial", 20, "bold")).pack(pady=10)
+    
+    tk.Label(login_window, text="Email:", font=("Arial", 14)).pack(anchor="w", padx=20, pady=5)
+    email_entry = tk.Entry(login_window, width=30, font=("Arial", 12))
+    email_entry.pack(padx=20)
+
+    tk.Label(login_window, text="Password:", font=("Arial", 14)).pack(anchor="w", padx=20, pady=5)
+    password_entry = tk.Entry(login_window, width=30, font=("Arial", 12), show="*")
+    password_entry.pack(padx=20)
+    
+    tk.Button(
+        login_window,
+        text="Login",
+        font=("Arial", 14),
+        bg="white",
+        fg="black",
+        command=lambda: print(f"Email: {email_entry.get()}, Password: {password_entry.get()}")
+    ).pack(pady=20)
+
+def open_signup():
+    # Create a Register (Sign Up) window
+    signup_window = tk.Toplevel(root)
+    signup_window.title("Register")
+    signup_window.geometry("400x500")
+    
+    tk.Label(signup_window, text="Register", font=("Arial", 20, "bold")).pack(pady=10)
+
+    tk.Label(signup_window, text="Username:", font=("Arial", 14)).pack(anchor="w", padx=20, pady=5)
+    username_entry = tk.Entry(signup_window, width=30, font=("Arial", 12))
+    username_entry.pack(padx=20)
+
+    tk.Label(signup_window, text="Email:", font=("Arial", 14)).pack(anchor="w", padx=20, pady=5)
+    email_entry = tk.Entry(signup_window, width=30, font=("Arial", 12))
+    email_entry.pack(padx=20)
+
+    tk.Label(signup_window, text="Mobile Number:", font=("Arial", 14)).pack(anchor="w", padx=20, pady=5)
+    mobile_entry = tk.Entry(signup_window, width=30, font=("Arial", 12))
+    mobile_entry.pack(padx=20)
+
+    tk.Label(signup_window, text="Password:", font=("Arial", 14)).pack(anchor="w", padx=20, pady=5)
+    password_entry = tk.Entry(signup_window, width=30, font=("Arial", 12), show="*")
+    password_entry.pack(padx=20)
+
+    tk.Label(signup_window, text="Pincode:", font=("Arial", 14)).pack(anchor="w", padx=20, pady=5)
+    pincode_entry = tk.Entry(signup_window, width=30, font=("Arial", 12))
+    pincode_entry.pack(padx=20)
+
+    tk.Label(signup_window, text="Address:", font=("Arial", 14)).pack(anchor="w", padx=20, pady=5)
+    address_entry = tk.Text(signup_window, width=30, height=3, font=("Arial", 12))
+    address_entry.pack(padx=20, pady=5)
+
+    def register_user():
+        username = username_entry.get()
+        email = email_entry.get()
+        mobile = mobile_entry.get()
+        password = password_entry.get()
+        pincode = pincode_entry.get()
+        address = address_entry.get("1.0", tk.END).strip()
+
+        if username and email and password:  # Basic validation
+            save_to_file(username, email, mobile, password, pincode, address)
+            tk.Label(signup_window, text="Registration Successful!", fg="green").pack(pady=10)
+        else:
+            tk.Label(signup_window, text="Please fill all required fields.", fg="red").pack(pady=10)
+
+    tk.Button(
+        signup_window,
+        text="Register",
+        font=("Arial", 14),
+        bg="white",
+        fg="black",
+        command=register_user
+    ).pack(pady=20)
+
+# Main window setup
+root = tk.Tk()
+root.title("Transaction Of Old Books !!")
+root.geometry("500x400")
+
+tk.Button(root, text="Sign Up", font=("Arial", 14), command=open_signup).pack(pady=20)
+tk.Button(root, text="Login", font=("Arial", 14), command=open_login).pack(pady=20)
+
+root.mainloop()
+
+# Add to cart
+def add_to_cart(book_name, book_price):
+    cart.append((book_name, book_price))
+    messagebox.showinfo("Added to Cart", f"{book_name} has been added to your cart!")
+
+# View cart
+def view_cart():
+    if not cart:
+        messagebox.showinfo("Cart", "Your cart is empty!")
+        return
+    cart_contents = "\n".join([f"{item[0]} - ${item[1]:.2f}" for item in cart])
+    total_price = sum([item[1] for item in cart])
+    messagebox.showinfo("Cart", f"Your Cart:\n\n{cart_contents}\n\nTotal: ${total_price:.2f}")
+
+# Clear cart
+def clear_cart():
+    global cart
+    cart = []
+    messagebox.showinfo("Cart", "Cart has been cleared!")
+
+# Feedback window
+def open_feedback():
+    feedback_window = tk.Toplevel(root)
+    feedback_window.title("Feedback")
+    feedback_window.geometry("400x300")
+    
+    tk.Label(feedback_window, text="Feedback", font=("Arial", 20, "bold")).pack(pady=10)
+    tk.Text(feedback_window, width=40, height=10, font=("Arial", 12)).pack(padx=20, pady=10)
+    tk.Button(feedback_window, text="Submit Feedback", font=("Arial", 14), bg="white", fg="black", command=lambda: print("Feedback Submitted")).pack(pady=20)
+
+# Filter books dynamically
+def filter_books():
+    search_query = search_var.get().lower()
+    for frame in catalog_frame.winfo_children():
+        frame.destroy()
+    for book in books:
+        if search_query in book[0].lower():
+            display_single_book(book)
+
+# Helper function to navigate
+def navigate_to(section):
+    # Clear the catalog frame
+    for frame in catalog_frame.winfo_children():
+        frame.destroy()
+
+    if section == "Home":
+        # Display home content
+        tk.Label(
+            catalog_frame,
+            text="Welcome to the Book Store!",
+            font=("Arial", 24, "bold"),
+            bg="white",
+            fg="darkblue"
+        ).pack(pady=20)
+        tk.Label(
+            catalog_frame,
+            text="Explore a wide range of old books at affordable prices.",
+            font=("Arial", 16),
+            bg="white"
+        ).pack(pady=10)
+
+    elif section == "Books":
+        # Display all books
+        tk.Label(
+            catalog_frame,
+            text="Our Book Collection",
+            font=("Arial", 24, "bold"),
+            bg="white",
+            fg="darkblue"
+        ).pack(pady=20)
+        for book in books:
+            display_single_book(book)
+
+    elif section == "Store":
+        # Display store information
+        tk.Label(
+            catalog_frame,
+            text="Store Information",
+            font=("Arial", 24, "bold"),
+            bg="white",
+            fg="darkblue"
+        ).pack(pady=20)
+        tk.Label(
+            catalog_frame,
+            text="Location: 123 Main Street, Booktown\nContact: +123 456 789\nEmail: info@bookstore.com",
+            font=("Arial", 16),
+            bg="white",
+            justify="left"
+        ).pack(pady=10)
+    else:
+        tk.Label(
+            catalog_frame,
+            text="Invalid Section",
+            font=("Arial", 24, "bold"),
+            bg="white",
+            fg="red"
+        ).pack(pady=20)
+
+# Add book to cart
+def add_to_cart(book_name, book_price):
+    for item in cart:
+        if item["name"] == book_name:
+            item["quantity"] += 1
+            update_cart()
+            return
+    cart.append({"name": book_name, "price": book_price, "quantity": 1})
+    update_cart()
+
+# View and manage cart
+def view_cart():
+    cart_window = tk.Toplevel(root)
+    cart_window.title("Cart")
+    cart_window.geometry("600x400")
+    
+    if not cart:
+        tk.Label(cart_window, text="Your cart is empty!", font=("Arial", 16)).pack(pady=20)
+        return
+
+    # Cart items
+    for item in cart:
+        frame = tk.Frame(cart_window)
+        frame.pack(pady=5)
+        tk.Label(frame, text=f"{item['name']} -  ₹{item['price']:.2f} x {item['quantity']}", font=("Arial", 14)).pack(side="left", padx=10)
+        tk.Button(frame, text="Remove", command=lambda i=item: remove_from_cart(i)).pack(side="right", padx=10)
+
+    # Total price
+    total_price = sum(item["price"] * item["quantity"] for item in cart)
+    tk.Label(cart_window, text=f"Total:  ₹{total_price:.2f}", font=("Arial", 16, "bold")).pack(pady=20)
+
+    # Checkout or Clear Cart buttons
+    tk.Button(cart_window, text="Checkout", font=("Arial", 14), bg="green", fg="white", command=checkout).pack(side="left", padx=20, pady=20)
+    tk.Button(cart_window, text="Clear Cart", font=("Arial", 14), bg="red", fg="white", command=clear_cart).pack(side="right", padx=20, pady=20)
+
+# Remove book from cart
+def remove_from_cart(item):
+    cart.remove(item)
+    update_cart()
+
+# Clear cart
+def clear_cart():
+    global cart
+    cart = []
+    messagebox.showinfo("Cart", "Your cart has been cleared!")
+    update_cart()
+
+# Checkout
+def checkout():
+    if not cart:
+        messagebox.showinfo("Checkout", "Your cart is empty!")
+        return
+    total_price = sum(item["price"] * item["quantity"] for item in cart)
+    messagebox.showinfo("Checkout", f"Thank you for your purchase!\nTotal Amount: ₹{total_price:.2f}")
+    clear_cart()
+
+# Update cart
+def update_cart():
+    # Optionally display a notification or refresh the cart UI
+    print("Cart updated:", cart)
+
+# Display a single book
+def display_single_book(book):
+    book_name, image_path, price = book
+    book_display_frame = tk.Frame(catalog_frame, bg="white")
+    book_display_frame.pack(side="left", padx=25)
+    try:
+        img = Image.open(image_path)
+        img = img.resize((170, 220))
+        img = ImageTk.PhotoImage(img)
+    except Exception as e:
+        print(f"Error loading image {image_path}: {e}")
+        img = None
+    if img:
+        img_label = tk.Label(book_display_frame, image=img, bg="white")
+        img_label.image = img
+        img_label.pack()
+    tk.Label(book_display_frame, text=book_name, font=("Arial", 15, "bold"), bg="white").pack()
+    tk.Label(book_display_frame, text=f" ₹{price:.2f}", font=("Arial", 12), bg="white").pack()
+    tk.Button(book_display_frame, text="Add to Cart", command=lambda: add_to_cart(book_name, price)).pack(pady=5)
+
+# Sort books
+def sort_books(order):
+    global books
+    books = sorted(books, key=lambda x: x[2], reverse=(order == "desc"))
+    for frame in catalog_frame.winfo_children():
+        frame.destroy()
+    for book in books:
+        display_single_book(book)
+
+# Initialize the main window
+root = tk.Tk()
+root.title("Transaction Of Old Books")
+root.geometry("1200x800")
+root.configure(bg="white")
+
+# Initialize cart
+cart = []
+
+# Books data
+books = [
+    ("JEE Main Mathematics", "images/jee.jpg", 430.00),
+    ("MahaBharata", "images/maha.jpg", 600.00),
+    ("Chemistry 11th Part 1", "images/chem1.jpg", 140.00),
+    ("Oxford Dictionary", "images/dic.jpg", 400.00),
+    ("Mathematic", "images/math.jpg", 100.00),
+    ("Social Science", "images/civics.jpg", 90.00),
+    ("English YuvakBharati", "images/engtxt.jpg", 80.00),
+    ("Sanskrit 10th", "images/san.jpg", 120.00),
+    ("Chemistry 11th Part 2", "images/chem 2.jpg", 140.00),
+    ("Economic 9th", "images/eco.jpg", 70.00),
+    ("Physics 11th", "images/phy.jpg", 200.00),
+    ("Ramcharitmanas", "images/ram.jpg", 550.00),
+]
+
+# Header
+header = tk.Label(root, text="Transaction Of Old Books", font=("Arial", 28, "bold"), bg="white", fg="darkblue")
+header.pack(pady=10)
+
+# Navigation bar
+nav_frame = tk.Frame(root, bg="white")
+nav_frame.pack(fill="x")
+for btn_text in ["Home", "Books", "Store"]:
+    tk.Button(nav_frame, text=btn_text, font=("Arial", 14), command=lambda b=btn_text: navigate_to(b)).pack(side="left", padx=5)
+tk.Button(nav_frame, text="Sign Up", font=("Arial", 14), command=open_signup).pack(side="right", padx=5)
+tk.Button(nav_frame, text="Login", font=("Arial", 14), command=open_login).pack(side="right", padx=5)
+tk.Button(nav_frame, text="Cart", font=("Arial", 14), command=view_cart).pack(side="right", padx=5)
+tk.Button(nav_frame, text="Feedback", font=("Arial", 14), command=open_feedback).pack(side="right", padx=5)
+
+# Welcome section
+welcome_frame = tk.Frame(root, bg="white")
+welcome_frame.pack(fill="x", pady=10)
+
+welcome_label = tk.Label(
+    welcome_frame,
+    text="Welcome to Book Store!!",
+    font=("Arial", 32, "bold"),
+    bg="white",
+    fg="black"
+)
+welcome_label.pack(pady=10)
+
+tk.Label(
+    welcome_frame,
+    text="Best Books of 2024",
+    font=("Arial", 25),
+    bg="white"
+).pack(pady=5)
+
+# Search bar
+search_var = tk.StringVar()
+tk.Entry(root, textvariable=search_var, font=("Arial", 14)).pack(pady=5)
+tk.Button(root, text="Search", font=("Arial", 14), command=filter_books).pack()
+
+# Advanced Search Functionality
+def open_advanced_search():
+    search_window = tk.Toplevel(root)
+    search_window.title("Advanced Book Search")
+    search_window.geometry("500x400")
+
+    tk.Label(search_window, text="Search Books Here...", font=("Arial", 18, "bold")).pack(pady=10)
+
+    # Input fields for search criteria
+    tk.Label(search_window, text="Search By Book Name").pack(anchor="w", padx=20)
+    book_name_entry = tk.Entry(search_window, width=40)
+    book_name_entry.pack(padx=20, pady=5)
+
+    tk.Label(search_window, text="Search By Author Name").pack(anchor="w", padx=20)
+    author_name_entry = tk.Entry(search_window, width=40)
+    author_name_entry.pack(padx=20, pady=5)
+
+    tk.Label(search_window, text="Select Price Criteria").pack(anchor="w", padx=20)
+    price_options = ["All Books", "Under 100", "100-300", "300 and Above"]
+    price_var = tk.StringVar(value=price_options[0])
+    tk.OptionMenu(search_window, price_var, *price_options).pack(padx=20, pady=5)
+
+    tk.Label(search_window, text="Choose Book Categories").pack(anchor="w", padx=20)
+    category_var = tk.StringVar(value="All Categories")
+    tk.OptionMenu(search_window, category_var, "All Categories", "Fiction", "Non-fiction", "Education", "Others").pack(padx=20, pady=5)
+
+    tk.Label(search_window, text="Select Book Language").pack(anchor="w", padx=20)
+    language_var = tk.StringVar(value="Any Language")
+    tk.OptionMenu(search_window, language_var, "Any Language", "English", "Hindi", "Marathi", "Others").pack(padx=20, pady=5)
+
+    tk.Label(search_window, text="Select Book Type").pack(anchor="w", padx=20)
+    type_var = tk.StringVar(value="Any Books")
+    tk.OptionMenu(search_window, type_var, "Any Books", "New", "Old").pack(padx=20, pady=5)
+
+# Function to filter books
+    def search_books():
+        filters = {
+            "name": book_name_entry.get().lower(),
+            "author": author_name_entry.get().lower(),
+            "price": price_var.get(),
+            "category": category_var.get(),
+            "language": language_var.get(),
+            "type": type_var.get(),
+        }
+        filtered_books = []
+        for book in books:
+            book_name, _, price = book
+            # Apply filters
+            if filters["name"] and filters["name"] not in book_name.lower():
+                continue
+            if filters["price"] == "Under 100" and price >= 100:
+                continue
+            if filters["price"] == "100-300" and not (100 <= price <= 300):
+                continue
+            if filters["price"] == "300 and Above" and price < 300:
+                continue
+            # Add book to results if it matches all criteria
+            filtered_books.append(book)
+
+        # Clear and display filtered books in the catalog frame
+        for frame in catalog_frame.winfo_children():
+            frame.destroy()
+        for book in filtered_books:
+            display_single_book(book)
+
+    # Search button
+    tk.Button(search_window, text="Find Books", font=("Arial", 14), command=search_books).pack(pady=20)
+
+# Add Search button to navigation
+tk.Button(nav_frame, text="Advanced Search", font=("Arial", 14), command=open_advanced_search).pack(side="right", padx=5)
+
+
+# Catalog frame
+catalog_frame = tk.Frame(root, bg="white")
+catalog_frame.pack(fill="both", expand=True)
+
+# Display books
+for book in books:
+    display_single_book(book)
+
+# Footer
+footer = tk.Label(root, text="© 2024 Transaction Of Old Books - All rights reserved.", font=("Arial", 12), bg="white")
+footer.pack(pady=10)
+
+# Run the application
+root.mainloop()
